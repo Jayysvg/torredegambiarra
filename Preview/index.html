@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191822">
+  <title>Torre de Gambiarra</title>
+  <style id="game-theme"></style>
+</head>
+<body>
+  <main>
+    <section id="menu" class="menu-screen" aria-labelledby="game-title">
+      <img id="menu-art" class="menu-art" alt="" width="1536" height="1024">
+      <div class="menu-content">
+        <h1 id="game-title" class="menu-title">Torre de <span>Gambiarra</span></h1>
+        <p class="menu-description">Da laje ao espaço. Chegue aos 12 metros e escolha salvar ou continuar subindo.</p>
+        <div class="menu-buttons">
+          <button id="start" class="primary" type="button">Jogar <span class="play-mark" aria-hidden="true"></span></button>
+          <button id="menu-sound" type="button" aria-pressed="false">Ativar som</button>
+        </div>
+        <details class="how-to">
+          <summary>Como jogar</summary>
+          <p>Arraste e veja quanto da peça deve encostar. Procure bom apoio dos dois lados antes de soltar. A torre firme vale 1 ponto por centímetro e 25 por peça.</p>
+        </details>
+      </div>
+    </section>
+    <section id="game" class="game-screen" aria-label="Partida de Torre de Gambiarra" hidden>
+    <header class="game-hud">
+      <div class="game-brand">
+        <p class="brand">Torre de <span>Gambiarra</span></p>
+        <p id="region" class="region">LAJE</p>
+      </div>
+      <div class="hud">
+        <dl>
+          <div><dt>Pontuação</dt><dd id="points">0</dd></div>
+          <div><dt>Altura</dt><dd id="best">0,00 m</dd></div>
+          <div><dt>Peças</dt><dd id="scoring-pieces">0</dd></div>
+          <div><dt>Vidas</dt><dd id="lives">4 / 4</dd></div>
+        </dl>
+        <button id="sound" type="button" aria-pressed="true">Som ligado</button>
+      </div>
+    </header>
+    <div class="arena">
+      <canvas id="board" aria-label="Área de empilhamento"></canvas>
+      <nav class="camera-controls" aria-label="Câmera">
+        <button id="camera-base" type="button" aria-pressed="false" title="Ir para a base (Home)">Base</button>
+        <button id="camera-down" type="button" aria-label="Descer a câmera" title="Descer a câmera (↓)">↓</button>
+        <button id="camera-up" type="button" aria-label="Subir a câmera" title="Subir a câmera (↑)">↑</button>
+        <button id="camera-top" type="button" aria-pressed="true" title="Acompanhar o topo (End)">Topo</button>
+      </nav>
+      <button id="save-tower" class="primary save-tower" type="button" hidden>Salvar e encerrar</button>
+      <div class="piece-cards">
+        <div class="piece-card" aria-label="Próxima peça">
+          <span>PRÓXIMA</span><canvas id="next" width="120" height="88" aria-hidden="true"></canvas><span id="next-name"></span>
+        </div>
+        <div class="piece-card" aria-label="Peça na reserva">
+          <span>RESERVA</span><canvas id="reserve-piece" width="120" height="88" aria-hidden="true"></canvas><span id="reserve-name">Vazia</span>
+        </div>
+      </div>
+      <div id="stability" class="stability" aria-hidden="true">
+        <span id="stability-label">EM MOVIMENTO</span>
+        <div class="stability-track"><div id="stability-fill"></div></div>
+      </div>
+      <div id="achievement" class="achievement" aria-live="polite"></div>
+      <div id="banner" class="banner" hidden>
+        <div class="card">
+          <h2 id="title">Fim de partida</h2>
+          <p id="detail"></p>
+          <canvas id="record-view" width="440" height="230" aria-label="Torre no momento do recorde" hidden></canvas>
+          <div class="result-actions">
+            <button id="play" class="primary" type="button">Repetir sequência</button>
+            <button id="new-sequence" type="button">Nova sequência</button>
+            <button id="back-to-menu" type="button">Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="control-deck">
+      <div class="instructions">
+        <p id="status">Arraste na área de jogo para posicionar a peça.</p>
+        <p id="challenge" hidden></p>
+        <p class="keyboard">← → mover peça · ↑ ↓ câmera · R girar · G reserva · Espaço soltar</p>
+      </div>
+      <div class="actions">
+        <button id="rotate" type="button" disabled>Girar 90°</button>
+        <button id="reserve" type="button" disabled>Guardar · 3</button>
+        <button id="drop" class="primary" type="button" disabled>Soltar peça</button>
+      </div>
+    </footer>
+    </section>
+  </main>
+  <script id="game-libraries"></script>
+  <script id="game-code"></script>
+</body>
+</html>
+
