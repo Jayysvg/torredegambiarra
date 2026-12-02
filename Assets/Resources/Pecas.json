@@ -1,0 +1,69 @@
+{
+  "pieces": [
+    { "name": "Sofá", "width": 2.10, "height": 0.92, "mass": 2.2, "grip": 0.83, "bias": 0, "color": "#ce5836", "sound": "tecido" },
+    { "name": "Caixote", "width": 1.02, "height": 0.98, "mass": 1.2, "grip": 0.72, "bias": 0, "color": "#d68b44", "sound": "madeira" },
+    { "name": "Geladeira", "width": 0.88, "height": 1.43, "mass": 3.3, "grip": 0.52, "bias": 0.12, "color": "#386eae", "sound": "metal" },
+    { "name": "Prancha", "width": 2.35, "height": 0.30, "mass": 0.9, "grip": 0.68, "bias": 0, "color": "#b16a36", "sound": "madeira" },
+    { "name": "Pneu", "width": 1.02, "height": 1.02, "mass": 1.5, "grip": 0.46, "bias": 0, "color": "#373740", "sound": "borracha", "round": true },
+    { "name": "Base", "width": 4.35, "height": 0.42, "mass": 0, "grip": 0.86, "bias": 0, "color": "#e9ab32" },
+    {
+      "name": "Banquinho", "width": 1.55, "height": 0.86, "mass": 1.0, "grip": 0.78, "bias": 0, "color": "#478470", "sound": "madeira",
+      "supports": [
+        { "x": 0, "y": 0.29, "w": 1.55, "h": 0.28 },
+        { "x": -0.59, "y": -0.13, "w": 0.24, "h": 0.60 },
+        { "x": 0.59, "y": -0.13, "w": 0.24, "h": 0.60 }
+      ]
+    },
+    {
+      "name": "Barril", "width": 0.91, "height": 1.14, "mass": 1.65, "grip": 0.63, "bias": 0, "color": "#bb7433", "sound": "metal",
+      "outline": [{"x":-0.33,"y":0.57},{"x":0.33,"y":0.57},{"x":0.455,"y":0.42},{"x":0.455,"y":-0.42},{"x":0.33,"y":-0.57},{"x":-0.33,"y":-0.57},{"x":-0.455,"y":-0.42},{"x":-0.455,"y":0.42}]
+    },
+    {
+      "name": "Degrau", "width": 1.52, "height": 1.12, "mass": 1.48, "grip": 0.80, "bias": 0, "color": "#794565", "sound": "madeira",
+      "supports": [{"x":0,"y":-0.28,"w":1.52,"h":0.56},{"x":-0.38,"y":0.27,"w":0.76,"h":0.58}]
+    },
+    {
+      "name": "Cunha", "width": 1.50, "height": 1.05, "mass": 1.06, "grip": 0.80, "bias": 0, "color": "#40858a", "sound": "madeira",
+      "outline": [{"x":-0.75,"y":-0.525},{"x":0.75,"y":-0.525},{"x":0,"y":0.525}]
+    },
+    {
+      "name": "Cadeira", "width": 1.06, "height": 1.39, "mass": 1.15, "grip": 0.76, "bias": 0, "color": "#b6a578", "sound": "madeira",
+      "supports": [
+        {"x":-0.425,"y":0.39,"w":0.21,"h":0.61},{"x":0,"y":0.015,"w":1.06,"h":0.20},
+        {"x":-0.39,"y":-0.37,"w":0.22,"h":0.65},{"x":0.39,"y":-0.37,"w":0.22,"h":0.65}
+      ]
+    },
+    { "name": "Livro", "width": 1.26, "height": 0.30, "mass": 0.8, "grip": 0.68, "bias": 0, "color": "#bc5443", "sound": "tecido" },
+    {
+      "name": "Balde", "width": 1.06, "height": 0.82, "mass": 0.93, "grip": 0.64, "bias": 0, "color": "#3f8f87", "sound": "metal",
+      "outline": [{"x":-0.53,"y":0.41},{"x":0.53,"y":0.41},{"x":0.38,"y":-0.41},{"x":-0.38,"y":-0.41}]
+    },
+    {
+      "name": "Panela", "width": 1.27, "height": 0.70, "mass": 1.35, "grip": 0.60, "bias": 0, "color": "#9ca7ad", "sound": "metal",
+      "supports": [{"x":0,"y":-0.075,"w":0.94,"h":0.55},{"x":0,"y":0.12,"w":1.27,"h":0.16},{"x":0,"y":0.27,"w":0.45,"h":0.16}]
+    },
+    {
+      "name": "Copo americano", "width": 0.57, "height": 0.68, "mass": 0.55, "grip": 0.70, "bias": 0, "color": "#9dd8de", "sound": "metal",
+      "outline": [{"x":-0.285,"y":0.34},{"x":0.285,"y":0.34},{"x":0.21,"y":-0.34},{"x":-0.21,"y":-0.34}]
+    },
+    { "name": "Caixa térmica", "width": 1.46, "height": 0.75, "mass": 1.65, "grip": 0.73, "bias": 0, "color": "#477f9a", "sound": "madeira" },
+    {
+      "name": "Monitor", "width": 1.12, "height": 1.24, "mass": 1.88, "grip": 0.78, "bias": 0, "color": "#4d9291", "sound": "metal",
+      "supports": [{"x":0,"y":0.12,"w":1.12,"h":1.00},{"x":0,"y":-0.48,"w":0.86,"h":0.28}]
+    },
+    {
+      "name": "Travesseiro", "width": 1.72, "height": 0.68, "mass": 0.72, "grip": 0.91, "bias": 0, "color": "#84bbcf", "sound": "tecido",
+      "cushions": true, "help": "Amortece a queda da peça que pousa em cima.",
+      "outline": [{"x":-0.68,"y":0.34},{"x":0.68,"y":0.34},{"x":0.86,"y":0.12},{"x":0.86,"y":-0.12},{"x":0.68,"y":-0.34},{"x":-0.68,"y":-0.34},{"x":-0.86,"y":-0.12},{"x":-0.86,"y":0.12}]
+    },
+    {
+      "name": "Perfume", "width": 0.70, "height": 0.72, "mass": 0.78, "grip": 0.76, "bias": 0, "color": "#b797d5", "sound": "metal",
+      "supports": [{"x":0,"y":-0.085,"w":0.70,"h":0.55},{"x":0,"y":0.26,"w":0.44,"h":0.20}]
+    },
+    {
+      "name": "Ventilador", "width": 1.04, "height": 1.33, "mass": 1.34, "grip": 0.77, "bias": 0, "color": "#8dc6ac", "sound": "metal",
+      "help": "Gire para usar a base e a grade como dois apoios.", "sideHelp": "Deitado, distribui o peso em dois apoios.",
+      "supports": [{"x":0,"y":-0.55,"w":1.04,"h":0.23},{"x":0,"y":-0.30,"w":0.22,"h":0.40},{"x":0,"y":0.23,"w":1.04,"h":0.63},{"x":0,"y":0.565,"w":0.58,"h":0.20}]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Torre de Gambiarra</title>
+  <style>
+    :root { color-scheme: dark; background: #080f1b; color: #f0f7fa; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+    .loader { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+    .loader[hidden] { display: none; }
+    .loader strong { font-size: clamp(24px, 7vw, 40px); }
+    .loader p { margin: 12px 0; color: #abc4d2; }
+    progress { width: min(280px, 80vw); accent-color: #72f4d6; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="0" aria-label="Jogo Torre de Gambiarra"></canvas>
+  <div id="loader" class="loader">
+    <div>
+      <strong>Torre de Gambiarra</strong>
+      <p id="status" role="status">Carregando o jogo…</p>
+      <progress id="progress" value="0" max="1" aria-label="Progresso do carregamento"></progress>
+    </div>
+  </div>
+  <script>
+    const canvas = document.querySelector("#game");
+    const loader = document.querySelector("#loader");
+    const statusLabel = document.querySelector("#status");
+    const progress = document.querySelector("#progress");
+    const folder = "Build/";
+    const revision = "?v={{{ PRODUCT_VERSION }}}";
+
+    function fail(error) {
+      progress.hidden = true;
+      statusLabel.textContent = "Falha ao carregar o jogo. Recarregue a página ou tente outro navegador com WebGL 2.";
+      console.error(error);
+    }
+
+    const script = document.createElement("script");
+    script.src = folder + "{{{ LOADER_FILENAME }}}" + revision;
+    script.onerror = fail;
+    script.onload = () => {
+      createUnityInstance(canvas, {
+        dataUrl: folder + "{{{ DATA_FILENAME }}}" + revision,
+        frameworkUrl: folder + "{{{ FRAMEWORK_FILENAME }}}" + revision,
+        codeUrl: folder + "{{{ CODE_FILENAME }}}" + revision,
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Projeto A3",
+        productName: "Torre de Gambiarra",
+        productVersion: "{{{ PRODUCT_VERSION }}}",
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+      }, (value) => {
+        progress.value = value;
+      }).then(() => {
+        loader.hidden = true;
+      }).catch(fail);
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
+
